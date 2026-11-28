@@ -1,0 +1,67 @@
+/* Awen new design — tokens (v1, 2026-11-28).
+   Source of truth for colours, type, spacing, radius and shadows. Values are copied exactly
+   from prototype/styles.css; names match the CSS variables the components already use. */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+  /* ---------- colour: brand ---------- */
+  --orange: #E8702A;       /* brand; primary button, accents, the "Awen" wordmark */
+  --orange-deep: #C9561A;  /* button bottom edge, text on orange-soft */
+  --orange-soft: #FDE3CF;  /* chips, hear buttons, Jordan's avatar tint */
+  --sun: #F5C842;          /* "1 hint" result, hint panel border, sun and lamps */
+  --sun-soft: #FFF1C9;     /* hint panel and yellow pill fill */
+  --sun-ink: #8A6400;      /* text on sun-soft (hint label, "1 hint" pill) */
+  --sage: #8A9E78;         /* "on your own" result stripe, Jordan's shirt, bushes */
+  --sage-deep: #4F6B40;    /* success text, learner name in dialogue, ticked boxes */
+  --sage-soft: #E5EDDD;    /* success chips, "no mistakes" panel */
+  --rose: #F09CA8;         /* blush, flowers, confetti only */
+
+  /* ---------- colour: text ---------- */
+  --ink: #4A2E1F;          /* primary text and headings (warm brown, never black) */
+  --ink-2: #6E4E3B;        /* secondary text */
+  --muted: #85634E;        /* captions, meta, inactive nav (5.5:1 on bg) */
+
+  /* ---------- colour: surfaces and lines ---------- */
+  --bg: #FFF4E6;           /* app background */
+  --paper: #FFFAF2;        /* nav bar, sheets, dialogue box */
+  --card: #FFFFFF;         /* cards and inputs */
+  --memo: #FFF9E8;         /* the order-list memo note */
+  --memo-edge: #E8D9B8;    /* memo bottom edge */
+  --memo-rule: #F0E2C4;    /* memo ruled lines */
+  --you-bg: #FFF1E4;       /* learner's own lines (dialogue, transcript) */
+  --sand: #F0C9A2;         /* ground in illustrations, memo tape */
+  --line: #EED7BF;         /* borders, disabled button */
+  --line-2: #F6E8D8;       /* quiet dividers, segmented control well */
+  --grey: #B8AEA4;         /* "full sentence" result stripe, placeholders */
+  --grey-soft: #EFEAE4;    /* grey pill fill */
+  --scrim: rgba(74, 46, 31, .55);  /* behind sheets and the order-list pop-up */
+  --backdrop: #E9DCCB;     /* desktop only: around the phone stage */
+
+  /* ---------- type: Nunito, five sizes only ---------- */
+  --font: 'Nunito', system-ui, -apple-system, sans-serif;
+  --fs-48: 48px;  /* t48 · line-height 1.05 · 900 · splash wordmark */
+  --fs-36: 36px;  /* t36 · 1.12 · 900 · page titles, "You did great!" */
+  --fs-24: 24px;  /* t24 · 1.25 · 800 · section titles, memo title, card titles on Home */
+  --fs-16: 16px;  /* t16 · 1.45 · body, buttons (800), dialogue lines (700) */
+  --fs-13: 13px;  /* t13 · 1.4 · meta, chips, labels, nav labels — the minimum */
+
+  /* ---------- layout and spacing ---------- */
+  --screen-w: 392px; --screen-h: 844px;
+  --margin: 20px;   /* screen side margin */
+  --gutter: 16px;   /* between columns and cards */
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-24: 24px; --space-32: 32px;
+  --top-safe: 56px; /* top padding on every screen */
+
+  /* ---------- radius ---------- */
+  --r-memo: 6px;     /* memo note */
+  --r-sm: 12px;      /* small controls, transcript avatars */
+  --r-md: 16px;      /* inputs, rows, feedback cards */
+  --r-lg: 24px;      /* cards, dialogue box, hint panel */
+  --r-sheet: 28px;   /* bottom sheet top corners */
+  --r-pill: 999px;   /* buttons, chips, pills, toggles */
+
+  /* ---------- shadow ---------- */
+  --shadow-1: 0 2px 0 rgba(74, 46, 31, .08), 0 8px 20px rgba(74, 46, 31, .08);  /* cards */
+  --shadow-2: 0 16px 40px rgba(74, 46, 31, .22);                                 /* floating: dialogue, memo, toast */
+  --shadow-btn: 0 4px 0 var(--orange-deep);                                       /* primary button "lip" */
+}

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awen with Hotel</title>
+<link rel="stylesheet" href="tokens/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+  main { max-width: 1120px; margin: 0 auto; padding: 56px 24px 80px; }
+  h1 { font-size: var(--fs-48); font-weight: 900; letter-spacing: -0.02em; margin: 0; color: var(--orange); }
+  h2 { font-size: var(--fs-24); font-weight: 800; margin: 56px 0 16px; }
+  p { font-size: var(--fs-16); line-height: 1.45; margin: 8px 0 0; color: var(--ink-2); max-width: 680px; }
+  .meta { font-size: var(--fs-13); font-weight: 700; color: var(--muted); }
+  .grid { display: grid; gap: 16px; }
+  .sw { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .swatch { background: var(--card); border-radius: var(--r-md); box-shadow: var(--shadow-1); overflow: hidden; }
+  .swatch div { height: 72px; border-bottom: 1px solid var(--line-2); }
+  .swatch span { display: block; padding: 8px 12px; font-size: var(--fs-13); font-weight: 700; }
+  .swatch span + span { padding-top: 0; color: var(--muted); }
+  .type { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 8px 24px; }
+  .type div { display: flex; align-items: baseline; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line-2); }
+  .type div:last-child { border-bottom: 0; }
+  .type .meta { width: 140px; flex: none; }
+  .ic { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+  .icon { background: var(--card); border-radius: var(--r-md); box-shadow: var(--shadow-1); padding: 16px 8px; text-align: center; }
+  .icon img { width: 32px; height: 32px; }
+  .il { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .ill { background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+  .ill .pic { aspect-ratio: 392 / 520; display: flex; align-items: center; justify-content: center; background: var(--paper); overflow: hidden; }
+  .ill .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .ill .pic.small img { width: 60%; height: auto; object-fit: contain; }
+  .ill span { display: block; padding: 12px 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .btn { height: 56px; padding: 0 32px; border: 0; border-radius: var(--r-pill); font: 800 var(--fs-16)/1 var(--font); background: var(--orange); color: #fff; box-shadow: var(--shadow-btn); }
+  .btn.off { background: var(--line); color: var(--muted); box-shadow: none; }
+  .pill { height: 28px; padding: 0 12px; border-radius: var(--r-pill); font-size: var(--fs-13); font-weight: 900; display: inline-flex; align-items: center; }
+  a { color: var(--orange-deep); font-weight: 800; }
+  @media (max-width: 480px) { main { padding: 40px 16px 64px; } .type .meta { width: 96px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Awen</h1>
+  <p class="meta" style="margin-top:8px">With hotel · version 2 · 2026-11-28</p>
+  <p>A cozy travel game for practicing spoken English, now with two scenarios: fast-food order and hotel check-in. Warm palette, flat vector scenes, five type sizes. Open the <a href="prototype/index.html">clickable prototype</a> to see every screen.</p>
+
+  <h2>Colour</h2>
+  <div class="grid sw" id="swatches"></div>
+
+  <h2>Type · Nunito</h2>
+  <div class="type">
+    <div><span class="meta">t48 · 900</span><span style="font-size:48px;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:var(--orange)">Awen</span></div>
+    <div><span class="meta">t36 · 900</span><span style="font-size:36px;font-weight:900;line-height:1.12">Where to next?</span></div>
+    <div><span class="meta">t24 · 800</span><span style="font-size:24px;font-weight:800">Choose a difficulty</span></div>
+    <div><span class="meta">t16 · 600–800</span><span style="font-size:16px;font-weight:700">Sure thing! Anything to drink?</span></div>
+    <div><span class="meta">t13 · 700</span><span style="font-size:13px;font-weight:700;color:var(--muted)">HINT 1 OF 2 · KEY PHRASES</span></div>
+  </div>
+
+  <h2>Buttons and result pills</h2>
+  <div class="row">
+    <button class="btn">Start mission</button><button class="btn off">Continue</button>
+    <span class="pill" style="background:var(--sage-soft);color:var(--sage-deep)">On your own</span>
+    <span class="pill" style="background:var(--sun-soft);color:var(--sun-ink)">1 hint</span>
+    <span class="pill" style="background:var(--grey-soft);color:var(--muted)">Full sentence</span>
+  </div>
+
+  <h2>Icons</h2>
+  <div class="grid ic" id="icons"></div>
+
+  <h2>Illustrations</h2>
+  <div class="grid il" id="ills"></div>
+</main>
+<script>
+  const colors = ['orange','orange-deep','orange-soft','sun','sun-soft','sun-ink','sage','sage-deep','sage-soft','rose','ink','ink-2','muted','bg','paper','card','memo','you-bg','sand','line','line-2','grey','grey-soft'];
+  const cs = getComputedStyle(document.documentElement);
+  document.getElementById('swatches').innerHTML = colors.map(c => { const v = cs.getPropertyValue('--' + c).trim(); return `<div class="swatch"><div style="background:${v}"></div><span>--${c}</span><span>${v}</span></div>`; }).join('');
+  const icons = ['home','notes','mic','list','bulb','speaker','close','back','check','chev-down','chev-right','clock','pencil','arrow','fold'];
+  document.getElementById('icons').innerHTML = icons.map(n => `<div class="icon"><img src="icons/${n}.svg" alt=""><div class="meta" style="margin-top:8px">${n}</div></div>`).join('');
+  const ills = [['city','Splash / intro 1'],['station-traveler','Intro 2'],['shop-front','Intro 3 / mission'],['interior-jordan-talk','In mission'],['interior-jordan-hi','Door opens'],['interior-jordan-cheer','Order complete'],['jordan-cheer-badge','Results',1],['thumb-fast-food','Scenario card',1],['thumb-hotel','Scenario card',1],['food-burger','Food icon',1],['food-cola','Food icon',1],['food-fries','Food icon',1],['hotel-street-traveler','Hotel intro 1'],['hotel-front','Hotel intro 2 / mission'],['lobby-jordan-talk','Hotel · in mission'],['lobby-jordan-hi','Hotel · door opens'],['lobby-jordan-cheer','Hotel · all set'],['jordan-cheer-badge-hotel','Hotel · results',1],['hotel-checkin','Task icon',1],['hotel-quiet','Task icon',1],['hotel-breakfast','Task icon',1],['door-left','Door panel',1],['door-right','Door panel',1]];
+  document.getElementById('ills').innerHTML = ills.map(([n, use, small]) => `<div class="ill"><div class="pic ${small ? 'small' : ''}"><img src="illustrations/${n}.svg" alt="${n}"></div><span><span class="meta">${n}</span><br><span style="font-size:13px;color:var(--ink-2)">${use}</span></span></div>`).join('');
+</script>
+</body>
+</html>
