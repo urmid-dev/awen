@@ -21,7 +21,7 @@ Get a key at https://console.groq.com/keys. To click through the UI without a ke
 
 | Area | How it works |
 | --- | --- |
-| Accounts | Name + 4-digit PIN (hashed with scrypt), cookie session. “I already have an account” signs in on any device. |
+| Accounts | Just a name. Signing up starts a cookie session that lasts a year, so the learner stays signed in on that browser. |
 | Onboarding | Level, goals (5 learning paths) and daily minutes are saved and editable from Progress. Level changes how the character talks. |
 | Missions | 15 missions: Ordering food, Shopping, Asking directions, Hotel check-in, Chatting with a friend (3 each). Each unlocks the next. Defined as data in `server/missions.js`. |
 | Conversation | Groq LLM plays the character, tracks the checklist, decides when the mission is complete, adds coach tips, and writes fresh hints and suggested answers for every turn. |

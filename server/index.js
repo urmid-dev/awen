@@ -1,5 +1,5 @@
 import express from 'express';
-import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { db, json, now } from './db.js';
@@ -28,15 +28,6 @@ const norm = s => String(s || '').toLowerCase().replace(/[’'`"“”]/g, '').r
 const isDay = d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d);
 const dayOf = ms => new Date(ms).toISOString().slice(0, 10);
 
-function hashPin(pin) {
-  const salt = randomBytes(16).toString('hex');
-  return salt + ':' + scryptSync(pin, salt, 32).toString('hex');
-}
-function checkPin(pin, stored) {
-  const [salt, hash] = stored.split(':');
-  const a = Buffer.from(hash, 'hex'), b = scryptSync(pin, salt, 32);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 function readCookie(req, name) {
   const m = (req.headers.cookie || '').split(/;\s*/).find(c => c.startsWith(name + '='));
   return m ? decodeURIComponent(m.slice(name.length + 1)) : null;
@@ -145,24 +136,15 @@ app.get('/api/me', route((req, res) => {
 
 app.post('/api/signup', route((req, res) => {
   const name = String(req.body.name || '').trim().replace(/\s+/g, ' ').slice(0, 24);
-  const pin = String(req.body.pin || '');
   if (!name) throw new HttpError(400, 'Type your name to continue.');
-  if (!/^\d{4}$/.test(pin)) throw new HttpError(400, 'Your PIN must be 4 digits.');
   const p = validProfile(req.body, false);
   const key = norm(name);
   if (db.prepare('SELECT 1 FROM users WHERE name_key = ?').get(key)) throw new HttpError(409, 'Someone already uses the name “' + name + '”. Add an initial, like “' + name + ' K”.');
   const display = name.charAt(0).toUpperCase() + name.slice(1);
-  const r = db.prepare('INSERT INTO users (name, name_key, pin_hash, level, goals, daily_minutes, hint_style, active_path, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    .run(display, key, hashPin(pin), p.level, JSON.stringify(p.goals), p.dailyMinutes, p.hintStyle, p.goals[0], now());
+  const r = db.prepare('INSERT INTO users (name, name_key, level, goals, daily_minutes, hint_style, active_path, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(display, key, p.level, JSON.stringify(p.goals), p.dailyMinutes, p.hintStyle, p.goals[0], now());
   startSession(res, r.lastInsertRowid);
   res.json(buildState(db.prepare('SELECT * FROM users WHERE id = ?').get(r.lastInsertRowid), req.body.today));
-}));
-
-app.post('/api/login', route((req, res) => {
-  const u = db.prepare('SELECT * FROM users WHERE name_key = ?').get(norm(req.body.name));
-  if (!u || !checkPin(String(req.body.pin || ''), u.pin_hash)) throw new HttpError(401, 'That name and PIN don’t match. Try again.');
-  startSession(res, u.id);
-  res.json(buildState(u, req.body.today));
 }));
 
 app.post('/api/logout', route((req, res) => {

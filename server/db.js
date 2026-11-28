@@ -16,7 +16,6 @@ CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,
   name_key TEXT NOT NULL UNIQUE,
-  pin_hash TEXT NOT NULL,
   level INTEGER NOT NULL DEFAULT 0,
   goals TEXT NOT NULL DEFAULT '["food"]',
   daily_minutes INTEGER NOT NULL DEFAULT 5,
@@ -69,6 +68,8 @@ CREATE TABLE IF NOT EXISTS notebook (
 /* Columns added after the first release; ALTER is skipped when they already exist. */
 const cols = t => db.prepare('PRAGMA table_info(' + t + ')').all().map(c => c.name);
 if (!cols('users').includes('hint_style')) db.exec("ALTER TABLE users ADD COLUMN hint_style TEXT NOT NULL DEFAULT 'steps'");
+/* PINs were removed: drop the old column from databases created before that. */
+if (cols('users').includes('pin_hash')) db.exec('ALTER TABLE users DROP COLUMN pin_hash');
 if (!cols('attempts').includes('drills')) db.exec("ALTER TABLE attempts ADD COLUMN drills TEXT NOT NULL DEFAULT '{}'");
 
 export const json = (s, fallback) => { try { return s ? JSON.parse(s) : fallback; } catch { return fallback; } };

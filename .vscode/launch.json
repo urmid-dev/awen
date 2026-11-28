@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Awen",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "console": "integratedTerminal",
+      "serverReadyAction": { "pattern": "running at (https?://\\S+)", "uriFormat": "%s", "action": "openExternally" }
+    },
+    {
+      "name": "Run Awen (mock AI, no key used)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "env": { "GROQ_MOCK": "1" },
+      "console": "integratedTerminal",
+      "serverReadyAction": { "pattern": "running at (https?://\\S+)", "uriFormat": "%s", "action": "openExternally" }
+    }
+  ]
+}
