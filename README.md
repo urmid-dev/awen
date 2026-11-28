@@ -1,10 +1,16 @@
 # Awen with Hotel
 
-**Version 2 · saved 2026-11-28** · adds the hotel check-in scenario to [Awen New Design](../awen-new-design/README.md) (version 1).
+**Version 2 · saved 2026-11-28** · adds the hotel check-in scenario to [Awen New Design](https://github.com/Kelly-YUTONG/awen-v2/tree/awen-new-design) (version 1, on the `awen-new-design` branch).
 
 The Awen v2 front end with both scenarios: fast-food order and hotel check-in. This repository holds the design system (tokens, component styles, illustrations, icons) and the clickable prototype. The prototype runs on mock data; the backend (speech recognition and AI replies) will be added later.
 
-To run it locally, serve this folder and open `prototype/index.html`, for example `python3 -m http.server 8000` and then http://localhost:8000/prototype/.
+To run it on your computer, clone the repository, then in its folder run:
+
+```bash
+python3 -m http.server 8000
+```
+
+and open `http://localhost:8000/prototype/` in your browser. That address only works on the computer running the server, so it is not a link here. Opening `prototype/index.html` straight from GitHub shows its code, not the app.
 
 Open `overview.html` to see everything on one page, or `prototype/index.html` to click through the app (use the **DEV · PAGES** button to jump to any screen; the hotel screens are in the last group).
 
