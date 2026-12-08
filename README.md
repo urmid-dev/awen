@@ -7,7 +7,7 @@ Final project for 05-318/518 Human-AI Interaction, Fall 2026. Team: Urmi Dutta, 
 | | |
 | --- | --- |
 | Live app | https://awen-production-c7b7.up.railway.app |
-| Demo video (unlisted) | **TODO: paste the unlisted YouTube link** |
+| Demo video (unlisted) | https://youtu.be/7HN7lbYv2VY |
 | Code | https://github.com/urmid-dev/awen |
 | Paper | Submitted on Canvas as a separate PDF |
 
